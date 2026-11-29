@@ -19,25 +19,25 @@ public class clickplace : MonoBehaviour
         
     }
 
-    private void OnMouseDown()
+   private void OnMouseDown()
     {
         if (gameObject.name == "bunBottom")
-            Instantiate(cloneObj, new Vector3(0, .58f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.00f, 0), cloneObj.rotation);
 
         if (gameObject.name == "bunTop")
-            Instantiate(cloneObj, new Vector3(0, .66f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.08f, 0), cloneObj.rotation);
 
         if (gameObject.name == "Cheese")
-            Instantiate(cloneObj, new Vector3(0, .60f, -.05f), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.05f, 0), cloneObj.rotation);
 
         if (gameObject.name == "Bacon")
         {
-            Instantiate(cloneObj, new Vector3(-.1f, .62f, 0), cloneObj.rotation);
-            Instantiate(cloneObj, new Vector3(.1f, .62f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos - 0.02f, 0.06f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos + 0.02f, 0.06f, 0), cloneObj.rotation);
         }
 
-        gameflow.plateValue += foodValue;
-        Debug.Log(gameflow.plateValue + "  " + gameflow.orderValue);
+        gameflow.plateValue[gameflow.plateNum] += foodValue;
+        Debug.Log(gameflow.plateValue[gameflow.plateNum] + " " + gameflow.orderValue[gameflow.plateNum]);
     }
 
 }

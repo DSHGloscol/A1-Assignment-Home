@@ -8,7 +8,7 @@ public class cookmove : MonoBehaviour
 
     private int foodValue = 0;
     private MeshRenderer meatMat;
-    private bool isCooked = false;
+    private string stillcooking = "y";
 
     void Start()
     {
@@ -16,25 +16,23 @@ public class cookmove : MonoBehaviour
         StartCoroutine(cookTimer());
     }
 
+    void Update()
+    {
+
+    }
+
     private void OnMouseDown()
     {
-        if (isCooked)
-        {
-            transform.position = new Vector3(0, .66f, 0);
-            gameflow.plateValue += foodValue;
-            isCooked = false;
-        }
+        GetComponent<Transform>().position = new Vector3(gameflow.plateXpos, 0.03f, 0);
+        gameflow.plateValue[gameflow.plateNum] += foodValue;
+        stillcooking = "n";
     }
 
     IEnumerator cookTimer()
     {
         yield return new WaitForSeconds(10);
         foodValue = 1000;
-        isCooked = true;
-
-        if (meatMat != null)
-        {
-            meatMat.material.color = cookedColor;
-        }
+        if (stillcooking == "y")
+            meatMat.material.color = new Color(.3f, .3f, .3f);
     }
 }

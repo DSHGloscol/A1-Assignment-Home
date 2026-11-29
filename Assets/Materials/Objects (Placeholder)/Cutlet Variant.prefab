@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2541333493412666037, guid: f7da288ee5bee204c8cdcfceaec368a1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7687680220894576506, guid: f7da288ee5bee204c8cdcfceaec368a1, type: 3}
       propertyPath: m_Name
       value: Cutlet Variant
