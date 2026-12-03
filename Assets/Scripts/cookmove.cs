@@ -23,7 +23,7 @@ public class cookmove : MonoBehaviour
 
     private void OnMouseDown()
     {
-        GetComponent<Transform>().position = new Vector3(gameflow.plateXpos, 0.03f, 0);
+        GetComponent<Transform>().position = new Vector3(gameflow.plateXpos, 1.03f, 0);
         gameflow.plateValue[gameflow.plateNum] += foodValue;
         stillcooking = "n";
     }
@@ -33,6 +33,6 @@ public class cookmove : MonoBehaviour
         yield return new WaitForSeconds(10);
         foodValue = 1000;
         if (stillcooking == "y")
-            meatMat.material.color = new Color(.3f, .3f, .3f);
+            meatMat.material.color = new Color(0.45f, 0.22f, 0.06f);
     }
 }

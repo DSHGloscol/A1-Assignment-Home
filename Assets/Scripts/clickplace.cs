@@ -22,18 +22,18 @@ public class clickplace : MonoBehaviour
    private void OnMouseDown()
     {
         if (gameObject.name == "bunBottom")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.00f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.025f, 0), cloneObj.rotation);
 
         if (gameObject.name == "bunTop")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.08f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.045f, 0), cloneObj.rotation);
 
         if (gameObject.name == "Cheese")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 0.05f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.035f, 0), cloneObj.rotation);
 
         if (gameObject.name == "Bacon")
         {
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos - 0.02f, 0.06f, 0), cloneObj.rotation);
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos + 0.02f, 0.06f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos - 0.02f, 1.04f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(gameflow.plateXpos + 0.02f, 1.04f, 0), cloneObj.rotation);
         }
 
         gameflow.plateValue[gameflow.plateNum] += foodValue;

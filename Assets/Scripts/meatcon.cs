@@ -20,6 +20,6 @@ public class meatcon : MonoBehaviour
     private void OnMouseDown()
     {
         if (gameObject.name == "Cutlet")
-            Instantiate(cloneObj, new Vector3(-3, .1f, 0), cloneObj.rotation);
+            Instantiate(cloneObj, new Vector3(-1.215f, .845f, -.9f), cloneObj.rotation);
     }
 }

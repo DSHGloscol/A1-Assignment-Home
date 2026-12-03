@@ -71,6 +71,6 @@ public class gameflow : MonoBehaviour
         orderTimer[1] -= Time.deltaTime;
         orderTimer[2] -= Time.deltaTime;
 
-        //plateSelector.transform.position = new Vector3(plateXpos, 0, 0);
+        plateSelector.transform.position = new Vector3(plateXpos, 0.9875f, 0);
     }
 }

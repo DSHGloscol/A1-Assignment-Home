@@ -139,4 +139,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e65b45b3f6ebd54ca7119504b2f7320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cookmove
-  cookedColor: {r: 0.45, g: 0.22, b: 0.06, a: 1}
+  cookedColor: {r: 0.38679248, g: 0.15873088, b: 0.15873088, a: 1}
