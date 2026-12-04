@@ -2041,6 +2041,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7517096133833609502, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: -7397505137310768220, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.597
@@ -2077,6 +2081,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 2.25
       objectReference: {fileID: 0}
+    - target: {fileID: -970798381227599831, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 168378438785174179, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 245329358649817158, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       propertyPath: m_Name
       value: LEGO Burger (1)
@@ -2104,6 +2120,10 @@ PrefabInstance:
     - target: {fileID: 3709870237139029868, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       propertyPath: m_LocalPosition.z
       value: 2.245
+      objectReference: {fileID: 0}
+    - target: {fileID: 7157267583836000126, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2715,11 +2735,11 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 192
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_ProvidesContacts: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 6.136261, y: 1.7790738, z: 1.526707}
   m_Center: {x: 0.6552202, y: 0.4467912, z: 0.18685149}
@@ -3350,6 +3370,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LEGO Counter
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e94c3295e1ea3144fba5c5b43ab33d85, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3689,6 +3713,10 @@ PrefabInstance:
     - target: {fileID: 3101365803117908392, guid: c326367e7e423074baecdf74e8229457, type: 3}
       propertyPath: m_Name
       value: LEGO Pan (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3101365803117908392, guid: c326367e7e423074baecdf74e8229457, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
