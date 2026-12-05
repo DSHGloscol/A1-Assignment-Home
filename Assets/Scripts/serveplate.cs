@@ -1,38 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class serveplate : MonoBehaviour
 {
-    public int thisPlate;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public int thisPlate; // 0, 1 or 2, set in the Inspector
 
     private void OnMouseDown()
     {
-        if (gameflow.orderValue[gameflow.plateNum] == gameflow.plateValue[gameflow.plateNum])
+        int built = gameflow.plateValue[thisPlate];
+        int ordered = gameflow.orderValue[thisPlate];
+
+        if (built == ordered)
         {
-            Debug.Log("correct" + " " + gameflow.orderTimer[gameflow.plateNum]);
+            Debug.Log("correct " + gameflow.orderTimer[thisPlate]);
+            gameflow.totalCash += gameflow.orderTimer[thisPlate] * .10f;
         }
-
-        gameflow.emptyPlateNow = transform.position.x;
-        StartCoroutine(platereset());
-
-    }
-
-    IEnumerator platereset()
-    {
-        yield return new WaitForSeconds(.2f);
-        gameflow.emptyPlateNow = -1;
-        gameflow.totalCash += gameflow.orderTimer[thisPlate] * .10f;
+        else
+        {
+            Debug.Log("incorrect: built " + built + ", ordered " + ordered);
+        }
     }
 }

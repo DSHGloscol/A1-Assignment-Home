@@ -1085,6 +1085,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1672988050}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1672988056}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1672988057}
   m_SourcePrefab: {fileID: 100100000, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
 --- !u!1001 &288136741
 PrefabInstance:
@@ -1522,6 +1528,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
   m_PrefabInstance: {fileID: 1063425383}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &410797336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410797325}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
+--- !u!114 &410797337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410797325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b22b1b4200a512d47886f5a0d6409633, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::plateclick
+  plateIndex: 0
 --- !u!1 &580453302
 GameObject:
   m_ObjectHideFlags: 0
@@ -1952,6 +1983,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 410797330}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 410797336}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 410797337}
   m_SourcePrefab: {fileID: 100100000, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
 --- !u!4 &1134505703 stripped
 Transform:
@@ -1992,7 +2029,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::clickplace
   cloneObj: {fileID: -6187446651229401102, guid: 64a1114120cf09d4885060ded0669628, type: 3}
-  foodValue: 0
+  foodValue: 10
 --- !u!1001 &1160076676
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2135,6 +2172,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7517096133833609502, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1160076687}
+    - targetCorrespondingSourceObject: {fileID: -7517096133833609502, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1160076695}
     - targetCorrespondingSourceObject: {fileID: -970798381227599831, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1797674229}
@@ -2147,12 +2187,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7157267583836000126, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1160076685}
+    - targetCorrespondingSourceObject: {fileID: 7157267583836000126, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1182354215}
     - targetCorrespondingSourceObject: {fileID: 168378438785174179, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1142836200}
     - targetCorrespondingSourceObject: {fileID: 168378438785174179, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1142836199}
+    - targetCorrespondingSourceObject: {fileID: 168378438785174179, guid: 64a1114120cf09d4885060ded0669628, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1790457008}
     - targetCorrespondingSourceObject: {fileID: 245329358649817158, guid: 64a1114120cf09d4885060ded0669628, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1160076684}
@@ -2253,7 +2299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::clickplace
   cloneObj: {fileID: -7397505137310768220, guid: 64a1114120cf09d4885060ded0669628, type: 3}
-  foodValue: 0
+  foodValue: 10000
 --- !u!114 &1160076687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2267,7 +2313,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::clickplace
   cloneObj: {fileID: 3709870237139029868, guid: 64a1114120cf09d4885060ded0669628, type: 3}
-  foodValue: 0
+  foodValue: 100
 --- !u!65 &1160076688
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2289,6 +2335,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.37025648, y: 1.5348171, z: 0.07261823}
   m_Center: {x: 0, y: 0, z: 0.54830277}
+--- !u!114 &1160076695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160076682}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
+--- !u!114 &1182354215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160076680}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
 --- !u!114 &1212513657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2443,7 +2513,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.42540997
+      value: 0.431
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2495,6 +2565,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1547501410}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1547501416}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1547501417}
   m_SourcePrefab: {fileID: 100100000, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
 --- !u!1 &1469137706
 GameObject:
@@ -2717,6 +2793,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
   m_PrefabInstance: {fileID: 1449728601}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1547501416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547501405}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
+--- !u!114 &1547501417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547501405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b22b1b4200a512d47886f5a0d6409633, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::plateclick
+  plateIndex: 1
 --- !u!1 &1569874537 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e94c3295e1ea3144fba5c5b43ab33d85, type: 3}
@@ -2893,6 +2994,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b4e8f9d61dd01f48842f6723121323c, type: 3}
   m_PrefabInstance: {fileID: 267113566}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1672988056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672988045}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
+--- !u!114 &1672988057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672988045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b22b1b4200a512d47886f5a0d6409633, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::plateclick
+  plateIndex: 2
 --- !u!1 &1684308895
 GameObject:
   m_ObjectHideFlags: 0
@@ -3076,6 +3202,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9cbf1ec76172e944fa60dc1291e99eb2, type: 3}
   m_PrefabInstance: {fileID: 1777778142}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1790457008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160076679}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed84d82e6adc3194588789b89df5d422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::removefood
 --- !u!114 &1797674228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3089,7 +3227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::clickplace
   cloneObj: {fileID: -5097936188715669539, guid: 64a1114120cf09d4885060ded0669628, type: 3}
-  foodValue: 0
+  foodValue: 1
 --- !u!65 &1797674229
 BoxCollider:
   m_ObjectHideFlags: 0

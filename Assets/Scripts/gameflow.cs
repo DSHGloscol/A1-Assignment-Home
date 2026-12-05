@@ -24,6 +24,14 @@ public class gameflow : MonoBehaviour
 
     void Start()
     {
+        // Reset static values so every playtest starts fresh
+        plateNum = 0;
+        plateXpos = 0;
+        plateValue = new int[] { 0, 0, 0 };
+        orderTimer = new float[] { 60, 60, 60 };
+        emptyPlateNow = -1;
+        totalCash = 0;
+
         for (int rep = 0; rep < 3; rep+=1)
         {
             if (orderValue[rep] == 11001)

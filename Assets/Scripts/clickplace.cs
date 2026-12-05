@@ -19,25 +19,38 @@ public class clickplace : MonoBehaviour
         
     }
 
-   private void OnMouseDown()
+    private void OnMouseDown()
     {
+        float x = gameflow.plateXpos;
+        int plate = gameflow.plateNum;
+
         if (gameObject.name == "bunBottom")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.025f, 0), cloneObj.rotation);
+            Spawn(new Vector3(x, 1.025f, 0), plate, foodValue);
 
         if (gameObject.name == "bunTop")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.045f, 0), cloneObj.rotation);
+            Spawn(new Vector3(x, 1.045f, 0), plate, foodValue);
 
         if (gameObject.name == "Cheese")
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos, 1.035f, 0), cloneObj.rotation);
+            Spawn(new Vector3(x, 1.035f, 0), plate, foodValue);
 
         if (gameObject.name == "Bacon")
         {
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos - 0.02f, 1.04f, 0), cloneObj.rotation);
-            Instantiate(cloneObj, new Vector3(gameflow.plateXpos + 0.02f, 1.04f, 0), cloneObj.rotation);
+            // Two strips, but the value is only counted once (on the first strip)
+            Spawn(new Vector3(x - 0.02f, 1.04f, 0), plate, foodValue);
+            Spawn(new Vector3(x + 0.02f, 1.04f, 0), plate, 0);
         }
 
-        gameflow.plateValue[gameflow.plateNum] += foodValue;
-        Debug.Log(gameflow.plateValue[gameflow.plateNum] + " " + gameflow.orderValue[gameflow.plateNum]);
+        Debug.Log(gameflow.plateValue[plate] + " " + gameflow.orderValue[plate]);
     }
 
+    private void Spawn(Vector3 position, int plate, int value)
+    {
+        Transform clone = Instantiate(cloneObj, position, cloneObj.rotation);
+
+        plateditem item = clone.gameObject.AddComponent<plateditem>();
+        item.plateIndex = plate;
+        item.value = value;
+
+        gameflow.plateValue[plate] += value;
+    }
 }

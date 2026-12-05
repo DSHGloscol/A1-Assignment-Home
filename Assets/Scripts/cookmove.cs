@@ -8,7 +8,10 @@ public class cookmove : MonoBehaviour
 
     private int foodValue = 0;
     private MeshRenderer meatMat;
-    private string stillcooking = "y";
+    private bool isCooked = false;
+
+    public bool isPlaced = false;
+    public int plateIndex = -1;
 
     void Start()
     {
@@ -16,23 +19,29 @@ public class cookmove : MonoBehaviour
         StartCoroutine(cookTimer());
     }
 
-    void Update()
-    {
-
-    }
-
     private void OnMouseDown()
     {
-        GetComponent<Transform>().position = new Vector3(gameflow.plateXpos, 1.03f, 0);
-        gameflow.plateValue[gameflow.plateNum] += foodValue;
-        stillcooking = "n";
+        // Ignore clicks if it's still raw or already on a plate
+        if (!isCooked || isPlaced) return;
+
+        transform.position = new Vector3(gameflow.plateXpos, 1.03f, 0);
+        plateIndex = gameflow.plateNum;
+        gameflow.plateValue[plateIndex] += foodValue;
+        isPlaced = true;
+    }
+
+    public void RemoveFromPlate()
+    {
+        if (!isPlaced) return;
+        gameflow.plateValue[plateIndex] -= foodValue;
+        Destroy(gameObject);
     }
 
     IEnumerator cookTimer()
     {
         yield return new WaitForSeconds(10);
         foodValue = 1000;
-        if (stillcooking == "y")
-            meatMat.material.color = new Color(0.45f, 0.22f, 0.06f);
+        meatMat.material.color = cookedColor;
+        isCooked = true;
     }
 }
