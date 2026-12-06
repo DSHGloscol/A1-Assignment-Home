@@ -6,7 +6,7 @@ public class cookmove : MonoBehaviour
 {
     public Color cookedColor = new Color(0.45f, 0.22f, 0.06f);
 
-    private int foodValue = 0;
+    public int foodValue = 1000;
     private MeshRenderer meatMat;
     private bool isCooked = false;
 
@@ -33,6 +33,7 @@ public class cookmove : MonoBehaviour
     public void RemoveFromPlate()
     {
         if (!isPlaced) return;
+        isPlaced = false; // stops a second call in the same frame subtracting again
         gameflow.plateValue[plateIndex] -= foodValue;
         Destroy(gameObject);
     }
@@ -40,7 +41,6 @@ public class cookmove : MonoBehaviour
     IEnumerator cookTimer()
     {
         yield return new WaitForSeconds(10);
-        foodValue = 1000;
         meatMat.material.color = cookedColor;
         isCooked = true;
     }

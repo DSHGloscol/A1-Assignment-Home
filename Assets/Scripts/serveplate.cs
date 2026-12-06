@@ -12,7 +12,25 @@ public class serveplate : MonoBehaviour
         if (built == ordered)
         {
             Debug.Log("correct " + gameflow.orderTimer[thisPlate]);
-            gameflow.totalCash += gameflow.orderTimer[thisPlate] * .10f;
+            gameflow.totalCash += Mathf.Max(0, gameflow.orderTimer[thisPlate]) * .10f;
+            foreach (customer c in FindObjectsByType<customer>())
+            {
+                if (c.plateIndex == thisPlate)
+                    c.OrderServed();
+            }
+            foreach (cookmove meat in FindObjectsByType<cookmove>())
+            {
+                if (meat.isPlaced && meat.plateIndex == thisPlate)
+                    meat.RemoveFromPlate();
+            }
+
+            foreach (plateditem item in FindObjectsByType<plateditem>())
+            {
+                if (item.plateIndex == thisPlate)
+                    item.RemoveFromPlate();
+            }
+
+            gameflow.plateValue[thisPlate] = 0;
         }
         else
         {

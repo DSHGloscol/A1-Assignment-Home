@@ -4,10 +4,13 @@ using UnityEngine;
 
 public class gameflow : MonoBehaviour
 {
-    // 10000 is top bun, 2000 is meat, 100 is bacon, 10 is cheese, 1 is bottom bun
+    // 10000 is top bun, 1000 is meat, 100 is bacon, 10 is cheese, 1 is bottom bun
     public static int[] orderValue = {11111, 10001, 12001};
     public static int[] plateValue = { 0, 0, 0 };
     public static float[] orderTimer = { 60, 60, 60 };
+
+    // The burgers that can be ordered. Keep this in the SAME order as orderPics
+    public static int[] possibleOrders = { 11001, 11011, 11101, 11111 };
 
     public static int plateNum = 0;
     public static float plateXpos = 0;
@@ -22,51 +25,60 @@ public class gameflow : MonoBehaviour
 
     public static float totalCash = 0;
 
+    public static gameflow instance;
+
+    public Texture nothingPic;
+
+    void Awake()
+    {
+        instance = this;
+    }
+
     void Start()
     {
-        // Reset static values so every playtest starts fresh
         plateNum = 0;
         plateXpos = 0;
         plateValue = new int[] { 0, 0, 0 };
+        orderValue = new int[] { -1, -1, -1 };
         orderTimer = new float[] { 60, 60, 60 };
         emptyPlateNow = -1;
         totalCash = 0;
+        tables.Reset();
 
-        for (int rep = 0; rep < 3; rep+=1)
+        // Panes stay hidden until a customer orders
+        for (int plate = 0; plate < 3; plate++)
         {
-            if (orderValue[rep] == 11001)
-                currentPic[rep].GetComponent <MeshRenderer>().material.mainTexture = orderPics[0];
-
-            if (orderValue[rep] == 11011)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[1];
-
-            if (orderValue[rep] == 11101)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[2];
-
-            if (orderValue[rep] == 11111)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[3];
-
-            if (orderValue[rep] == 12001)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[4];
-
-            if (orderValue[rep] == 12011)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[5];
-
-            if (orderValue[rep] == 12101)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[6];
-
-            if (orderValue[rep] == 12111)
-                currentPic[rep].GetComponent<MeshRenderer>().material.mainTexture = orderPics[7];
+            currentPic[plate].enabled = false;
         }
     }
 
+
+    public void NewOrder(int plate)
+    {
+        int pick = Random.Range(0, possibleOrders.Length);
+
+        orderValue[plate] = possibleOrders[pick];
+        orderTimer[plate] = 60;
+        currentPic[plate].enabled = true;
+        currentPic[plate].material.mainTexture = orderPics[pick];
+    }
+
+    public void ClearOrder(int plate)
+    {
+        orderValue[plate] = -1;
+
+        if (nothingPic != null)
+            currentPic[plate].material.mainTexture = nothingPic;
+        else
+            currentPic[plate].enabled = false;
+    }
 
     void Update()
     {
         if (Input.GetKeyDown("tab"))
         {
             plateNum += 1;
-            plateXpos += .5f;
+            plateXpos += .75f;
 
             if (plateNum > 2)
             {
@@ -75,9 +87,11 @@ public class gameflow : MonoBehaviour
             }
         }
 
-    orderTimer[0] -= Time.deltaTime;
-        orderTimer[1] -= Time.deltaTime;
-        orderTimer[2] -= Time.deltaTime;
+        for (int i = 0; i < orderTimer.Length; i++)
+        {
+            if (orderValue[i] > 0)
+                orderTimer[i] = Mathf.Max(0, orderTimer[i] - Time.deltaTime);
+        }
 
         plateSelector.transform.position = new Vector3(plateXpos, 0.9875f, 0);
     }
