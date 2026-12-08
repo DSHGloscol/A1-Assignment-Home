@@ -40,7 +40,7 @@ public class cookmove : MonoBehaviour
 
     IEnumerator cookTimer()
     {
-        yield return new WaitForSeconds(10);
+        yield return new WaitForSeconds(6);
         meatMat.material.color = cookedColor;
         isCooked = true;
     }
