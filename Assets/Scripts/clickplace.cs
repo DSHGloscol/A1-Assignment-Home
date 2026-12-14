@@ -6,23 +6,26 @@ public class clickplace : MonoBehaviour
 {
     public Transform cloneObj;
     public int foodValue;
-    
-    
+
+
     void Start()
     {
-        
+
     }
 
- 
+
     void Update()
     {
-        
+
     }
 
     private void OnMouseDown()
     {
         float x = gameflow.plateXpos;
         int plate = gameflow.plateNum;
+
+        // Already on this plate? Ignore the click
+        if (AlreadyOnPlate(plate)) return;
 
         if (gameObject.name == "bunBottom")
             Spawn(new Vector3(x, 1.025f, 0), plate, foodValue);
@@ -43,6 +46,16 @@ public class clickplace : MonoBehaviour
         Debug.Log(gameflow.plateValue[plate] + " " + gameflow.orderValue[plate]);
     }
 
+    private bool AlreadyOnPlate(int plate)
+    {
+        foreach (plateditem item in FindObjectsByType<plateditem>())
+        {
+            if (item.plateIndex == plate && item.ingredient == gameObject.name)
+                return true;
+        }
+        return false;
+    }
+
     private void Spawn(Vector3 position, int plate, int value)
     {
         Transform clone = Instantiate(cloneObj, position, cloneObj.rotation);
@@ -50,6 +63,7 @@ public class clickplace : MonoBehaviour
         plateditem item = clone.gameObject.AddComponent<plateditem>();
         item.plateIndex = plate;
         item.value = value;
+        item.ingredient = gameObject.name;
 
         gameflow.plateValue[plate] += value;
     }

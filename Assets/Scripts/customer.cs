@@ -6,9 +6,15 @@ public class customer : MonoBehaviour
     public Transform counterSpot;
     public float speed = 1.5f;
     public float orderDelay = 1f;
-    public float sitTime = 5f;      // seconds seated before leaving
+    public float sitTime = 5f;      // Seconds seated before leaving
 
-    enum State { WalkingToCounter, Waiting, WalkingToTable, Seated }
+    public AudioClip dingClip;      // Ding SFX
+    public float dingVolume = 1f;
+    public float spawnDelay = 3f;   // Wait before a replacement customer appears
+
+    [HideInInspector] public bool isClone = false;
+
+    enum State { Delayed, WalkingToCounter, Waiting, WalkingToTable, Seated }
     State state = State.WalkingToCounter;
     Vector3 tableSpot;
     Vector3 startPos;
@@ -16,9 +22,20 @@ public class customer : MonoBehaviour
 
     void Awake()
     {
-        // Remember where we spawned, so clones appear in the same place
+        // Remembers where spawned, so clones appear in the same place
         startPos = transform.position;
         startRot = transform.rotation;
+    }
+
+    void Start()
+    {
+        // Only replacement customers wait and ding. The first three skip this.
+        if (isClone)
+        {
+            SetVisible(false);
+            state = State.Delayed;
+            Invoke(nameof(Appear), spawnDelay);
+        }
     }
 
     void Update()
@@ -39,6 +56,22 @@ public class customer : MonoBehaviour
                 Invoke(nameof(Leave), sitTime);
             }
         }
+    }
+
+    void Appear()
+    {
+        SetVisible(true);
+
+        if (dingClip != null)
+            AudioSource.PlayClipAtPoint(dingClip, counterSpot.position, dingVolume);
+
+        state = State.WalkingToCounter;
+    }
+
+    void SetVisible(bool visible)
+    {
+        foreach (Renderer r in GetComponentsInChildren<Renderer>())
+            r.enabled = visible;
     }
 
     bool MoveTo(Vector3 destination)
@@ -63,7 +96,8 @@ public class customer : MonoBehaviour
         state = State.WalkingToTable;
 
         // Next customer for this plate
-        Instantiate(gameObject, startPos, startRot);
+        GameObject next = Instantiate(gameObject, startPos, startRot);
+        next.GetComponent<customer>().isClone = true;
     }
 
     void Leave()

@@ -4,6 +4,7 @@ public class plateditem : MonoBehaviour
 {
     public int plateIndex;
     public int value;
+    public string ingredient;   // new: "bunTop", "Cheese", etc.
 
     private bool removed = false;
 

@@ -9,6 +9,7 @@ public class cookmove : MonoBehaviour
     public int foodValue = 1000;
     private MeshRenderer meatMat;
     private bool isCooked = false;
+    private AudioSource sizzle;
 
     public bool isPlaced = false;
     public int plateIndex = -1;
@@ -16,6 +17,10 @@ public class cookmove : MonoBehaviour
     void Start()
     {
         meatMat = GetComponentInChildren<MeshRenderer>();
+
+        sizzle = GetComponent<AudioSource>();
+        if (sizzle != null) sizzle.Play();
+
         StartCoroutine(cookTimer());
     }
 
@@ -41,6 +46,7 @@ public class cookmove : MonoBehaviour
     IEnumerator cookTimer()
     {
         yield return new WaitForSeconds(6);
+        if (sizzle != null) sizzle.Stop();
         meatMat.material.color = cookedColor;
         isCooked = true;
     }
